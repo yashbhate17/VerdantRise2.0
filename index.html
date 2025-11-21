@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VerdantRise - Sustainable vertical farming solutions reducing water usage by 95%.">
+  <title>VerdantRise – Enterprise Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* --- 1. RESET & CORE VARIABLES --- */
+    :root {
+      --bg-core: #01120e;       /* Deep Black-Green */
+      --bg-panel: #022c22;      /* Slightly lighter panel */
+      --text-primary: #f0fdf4;
+      --text-secondary: #a7f3d0;
+      --accent-neon: #34d399;   /* Tech Green */
+      --accent-gold: #fbbf24;   /* Luxury Gold */
+      --error-red: #ef4444;
+      --border: rgba(52, 211, 153, 0.15);
+      --glass: rgba(1, 18, 14, 0.8);
+      --focus-ring: 2px solid var(--accent-gold);
+    }
+
+    * { box-sizing: border-box; }
+
+    /* Accessibility Focus */
+    :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+    body {
+      margin: 0; font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-core); color: var(--text-primary);
+      line-height: 1.6; overflow-x: hidden;
+    }
+
+    /* Background Texture */
+    .bg-grid {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+      background-image: linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* --- 2. NAVBAR --- */
+    nav {
+        position: fixed; top: 0; width: 100%; padding: 1rem;
+        display: flex; justify-content: space-between; align-items: center;
+        background: rgba(1, 18, 14, 0.95); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border); z-index: 1000;
+    }
+    .nav-logo { font-weight: 800; font-size: 1.2rem; color: #fff; text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent-gold); }
+    .nav-links { display: none; } /* Mobile default: hidden */
+
+    /* --- 3. HERO SECTION --- */
+    .hero-section {
+        padding: 140px 20px 80px; text-align: center; position: relative;
+        min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .hero-badge {
+        background: rgba(52, 211, 153, 0.1); color: var(--accent-neon);
+        padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+        border: 1px solid var(--border); margin-bottom: 1.5rem; display: inline-block;
+        opacity: 0; transform: translateY(20px); /* GSAP Start */
+    }
+    .display-text {
+        font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem;
+        background: linear-gradient(135deg, #fff 0%, var(--accent-neon) 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        opacity: 0; transform: translateY(30px); /* GSAP Start */
+    }
+    .sub-text {
+        font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 600px;
+        opacity: 0; transform: translateY(30px); /* GSAP Start */
+    }
+    .hero-btn {
+        padding: 18px 36px; background: var(--accent-neon); color: var(--bg-core);
+        font-weight: 700; border: none; border-radius: 50px; cursor: pointer;
+        width: 100%; max-width: 280px; transition: transform 0.2s, box-shadow 0.2s;
+        opacity: 0; transform: translateY(30px); /* GSAP Start */
+    }
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(52, 211, 153, 0.4); }
+
+    /* --- 4. INFINITE PARTNER MARQUEE (New) --- */
+    .marquee-container {
+        border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        background: var(--bg-panel); padding: 1.5rem 0; overflow: hidden;
+        white-space: nowrap; position: relative; opacity: 0; /* GSAP Fade In */
+    }
+    .marquee-content { display: inline-block; animation: scroll 30s linear infinite; }
+    .marquee-item {
+        display: inline-block; padding: 0 2rem; font-weight: 800; font-size: 1.2rem;
+        color: rgba(255,255,255,0.1); text-transform: uppercase; letter-spacing: 2px;
+    }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* --- 5. INFO SPLIT SECTION (New) --- */
+    .split-section {
+        padding: 100px 20px; max-width: 1200px; margin: 0 auto;
+        display: grid; grid-template-columns: 1fr; gap: 3rem; /* Mobile Stack */
+    }
+    .info-block h2 { font-size: 2.2rem; margin-bottom: 1rem; color: #fff; }
+    .info-block p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .visual-block {
+        height: 300px; background: linear-gradient(45deg, var(--bg-panel), #064e3b);
+        border-radius: 20px; border: 1px solid var(--border); position: relative; overflow: hidden;
+        opacity: 0; transform: translateX(50px); /* GSAP Start */
+    }
+
+    /* --- 6. CARDS GRID --- */
+    .cards-section { padding: 100px 20px; background: rgba(1, 18, 14, 0.4); border-top: 1px solid var(--border); }
+    .cards-container { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .cards-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+    .feature-card {
+        background: var(--glass); padding: 2.5rem; border-radius: 20px;
+        border: 1px solid var(--border); transition: 0.3s;
+        opacity: 0; transform: translateY(50px); /* GSAP Start */
+    }
+    .feature-card:hover { border-color: var(--accent-gold); transform: translateY(-5px); }
+    .f-icon { font-size: 2.5rem; display: block; margin-bottom: 1.5rem; }
+    .feature-card h3 { margin-top: 0; color: #fff; font-size: 1.4rem; }
+
+    /* --- 7. TIMELINE (New) --- */
+    .timeline-section { padding: 100px 20px; max-width: 800px; margin: 0 auto; }
+    .timeline-item {
+        display: flex; gap: 1.5rem; margin-bottom: 3rem; align-items: flex-start;
+        opacity: 0; transform: translateX(-30px); /* GSAP Start */
+    }
+    .t-number {
+        font-size: 3rem; font-weight: 900; color: rgba(255,255,255,0.05); line-height: 1;
+    }
+    .t-content h3 { color: var(--accent-neon); font-size: 1.3rem; margin: 0 0 0.5rem 0; }
+    .t-content p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
+
+    /* --- 8. CONTACT FORM (Accessible & Validated) --- */
+    .contact-section {
+        padding: 100px 20px; max-width: 700px; margin: 0 auto;
+        background: linear-gradient(180deg, transparent, var(--bg-panel));
+    }
+    .contact-header { text-align: center; margin-bottom: 3rem; }
+    .contact-header h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--text-secondary); }
+    
+    input, select, textarea {
+        width: 100%; padding: 16px; border-radius: 12px;
+        background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+        color: #fff; font-family: 'Outfit', sans-serif; font-size: 1rem;
+        transition: border-color 0.3s, background 0.3s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-neon); background: rgba(255,255,255,0.05); outline: none; }
+    
+    /* Fix dropdown text color */
+    option { background-color: var(--bg-core); color: #fff; }
+
+    /* Validation Styling */
+    input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] {
+        border-color: var(--error-red); background: rgba(239, 68, 68, 0.05);
+    }
+    .error-msg {
+        display: block; color: var(--error-red); font-size: 0.85rem;
+        margin-top: 0.5rem; height: 0; overflow: hidden; transition: height 0.3s;
+    }
+    .error-msg.visible { height: auto; padding-bottom: 0.5rem; }
+
+    .submit-btn {
+        width: 100%; padding: 18px; background: var(--accent-gold);
+        color: var(--bg-core); border: none; border-radius: 12px;
+        font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform 0.2s;
+    }
+    .submit-btn:hover { transform: scale(1.02); }
+
+    .form-status { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; text-align: center; display: none; }
+    .form-status.success { display: block; background: rgba(52, 211, 153, 0.15); border: 1px solid var(--accent-neon); color: var(--accent-neon); }
+    .form-status.loading { display: block; color: var(--accent-gold); }
+
+    /* --- 9. FOOTER --- */
+    footer { background: #000; padding: 60px 20px 30px; font-size: 0.9rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 40px; }
+    .footer-brand h4 { color: #fff; font-size: 1.4rem; margin: 0 0 1rem 0; }
+    .footer-col h5 { color: #fff; margin-bottom: 1rem; font-size: 1rem; }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col li { margin-bottom: 0.8rem; cursor: pointer; transition: color 0.2s; }
+    .footer-col li:hover { color: var(--accent-gold); }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    /* --- 10. RESPONSIVE (Tablet & Desktop) --- */
+    @media (min-width: 768px) {
+        nav { padding: 1.5rem 5%; }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-neon); }
+
+        .display-text { font-size: 4.5rem; }
+        
+        .split-section { grid-template-columns: 1fr 1fr; align-items: center; }
+        .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        
+        .hero-btn, .submit-btn { width: auto; padding: 18px 48px; }
+    }
+
+    @media (min-width: 1024px) {
+        .hero-section { padding: 180px 20px 100px; }
+        .display-text { font-size: 5.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <nav id="navbar">
+      <a href="#" class="nav-logo">VerdantRise<span>.</span></a>
+      <div class="nav-links">
+          <a href="#mission">Mission</a>
+          <a href="#solutions">Tech</a>
+          <a href="#contact">Contact</a>
+      </div>
+  </nav>
+
+  <main>
+      <!-- HERO -->
+      <section class="hero-section">
+          <div class="hero-badge">System Online</div>
+          <h1 class="display-text">Agriculture,<br>Elevated.</h1>
+          <p class="sub-text">We are re-engineering the global food supply chain. By moving farming upwards, we reduce water usage by 95% and eliminate logistics.</p>
+          <button class="hero-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Initialize System</button>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee-container">
+          <div class="marquee-content">
+              <span class="marquee-item">AGRI-TECH OS</span>
+              <span class="marquee-item">HYDROPONICS</span>
+              <span class="marquee-item">SOLAR-FLARE LED</span>
+              <span class="marquee-item">BIOME-X</span>
+              <span class="marquee-item">AGRI-TECH OS</span>
+              <span class="marquee-item">HYDROPONICS</span>
+              <span class="marquee-item">SOLAR-FLARE LED</span>
+              <span class="marquee-item">BIOME-X</span>
+          </div>
+      </div>
+
+      <!-- SPLIT INFO SECTION -->
+      <section id="mission" class="split-section">
+          <div class="info-block">
+              <h2>The Yield Problem</h2>
+              <p>Traditional agriculture consumes 70% of the world's freshwater and occupies 38% of land surface. As urbanization accelerates, the distance between farm and fork widens.</p>
+              <p>VerdantRise creates a localized, closed-loop ecosystem. We don't just grow plants; we manufacture climate.</p>
+          </div>
+          <div class="visual-block">
+              <!-- Abstract CSS Shape -->
+              <div style="position: absolute; width: 150px; height: 150px; background: var(--accent-neon); border-radius: 50%; filter: blur(60px); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.4;"></div>
+              <div style="position:absolute; bottom:0; width:100%; height:100%; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(52, 211, 153, 0.05) 10px, rgba(52, 211, 153, 0.05) 20px);"></div>
+          </div>
+      </section>
+
+      <!-- CARDS GRID -->
+      <section id="solutions" class="cards-section">
+          <div class="cards-container">
+              <div class="section-header">
+                  <h2>Core Architecture</h2>
+              </div>
+              <div class="cards-grid">
+                  <div class="feature-card">
+                      <span class="f-icon">💧</span>
+                      <h3>Fluid Dynamics</h3>
+                      <p>Proprietary nutrient delivery systems ensure 100% root uptake with zero runoff pollution.</p>
+                  </div>
+                  <div class="feature-card">
+                      <span class="f-icon">☀️</span>
+                      <h3>Photon Control</h3>
+                      <p>We don't wait for the sun. Our LED arrays provide specific light spectrums for accelerated growth.</p>
+                  </div>
+                  <div class="feature-card">
+                      <span class="f-icon">🤖</span>
+                      <h3>AI Harvesting</h3>
+                      <p>Computer vision robotics identify peak ripeness and harvest without human intervention.</p>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section class="timeline-section">
+          <div class="timeline-item">
+              <div class="t-number">01</div>
+              <div class="t-content">
+                  <h3>Seeding Phase</h3>
+                  <p>Organic, non-GMO seeds are placed in our bio-degradable substrate pods. The system logs the genetic ID.</p>
+              </div>
+          </div>
+          <div class="timeline-item">
+              <div class="t-number">02</div>
+              <div class="t-content">
+                  <h3>Vertical Ascension</h3>
+                  <p>Pods move into growth towers. Climate is adjusted every millisecond based on real-time plant feedback.</p>
+              </div>
+          </div>
+          <div class="timeline-item">
+              <div class="t-number">03</div>
+              <div class="t-content">
+                  <h3>Localized Distribution</h3>
+                  <p>Harvest happens 4 hours before consumption. Delivered via electric fleet to local markets.</p>
+              </div>
+          </div>
+      </section>
+
+      <!-- ACCESSIBLE FORM -->
+      <section id="contact" class="contact-section">
+          <div class="contact-header">
+              <h2>Deploy a Farm</h2>
+              <p>Join the network. Scale sustainably.</p>
+          </div>
+          <form id="partnerForm" novalidate>
+              <div class="form-group">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName" name="fullName" aria-describedby="nameError" autocomplete="name">
+                  <span id="nameError" class="error-msg" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" aria-describedby="emailError" autocomplete="email">
+                  <span id="emailError" class="error-msg" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                  <label for="inquiryType">Inquiry Type</label>
+                  <select id="inquiryType" name="inquiryType" aria-describedby="typeError">
+                      <option value="">Select an option...</option>
+                      <option value="investment">Investment Opportunity</option>
+                      <option value="installation">Request Installation</option>
+                      <option value="press">Press / Media</option>
+                  </select>
+                  <span id="typeError" class="error-msg" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="5" aria-describedby="msgError"></textarea>
+                  <span id="msgError" class="error-msg" aria-live="polite"></span>
+              </div>
+              <button type="submit" class="submit-btn">Initiate Protocol</button>
+              <div id="formStatus" class="form-status" aria-live="polite"></div>
+          </form>
+      </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+      <div class="footer-grid">
+          <div class="footer-brand">
+              <h4>VerdantRise.</h4>
+              <p>Reinventing the harvest for the next century.</p>
+          </div>
+          <div class="footer-col">
+              <h5>Product</h5>
+              <ul><li>Hardware</li><li>OS Software</li><li>API Access</li></ul>
+          </div>
+          <div class="footer-col">
+              <h5>Company</h5>
+              <ul><li>About Us</li><li>Careers</li><li>Press</li></ul>
+          </div>
+          <div class="footer-col">
+              <h5>Legal</h5>
+              <ul><li>Privacy</li><li>Terms</li><li>Security</li></ul>
+          </div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 VerdantRise Technologies Inc.</div>
+  </footer>
+
+  <!-- GSAP & Validation Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    // --- 1. GSAP ANIMATIONS ---
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Build
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.to("#navbar", { y: 0, duration: 1 })
+      .to([".hero-badge", ".display-text", ".sub-text", ".hero-btn"], {
+          y: 0, opacity: 1, duration: 1, stagger: 0.15
+      }, "-=0.5")
+      .to(".marquee-container", { opacity: 1, duration: 1 }, "-=0.5");
+
+    // Scroll Triggers
+    gsap.utils.toArray('.feature-card').forEach((card, i) => {
+        gsap.to(card, {
+            opacity: 1, y: 0, duration: 0.8,
+            scrollTrigger: { trigger: ".cards-grid", start: "top 80%" },
+            delay: i * 0.15
+        });
+    });
+
+    gsap.to(".visual-block", {
+        opacity: 1, x: 0, duration: 1.2, ease: "power2.out",
+        scrollTrigger: { trigger: ".split-section", start: "top 75%" }
+    });
+
+    gsap.utils.toArray('.timeline-item').forEach((item) => {
+        gsap.to(item, {
+            opacity: 1, x: 0, duration: 0.8,
+            scrollTrigger: { trigger: item, start: "top 85%" }
+        });
+    });
+
+
+    // --- 2. VALIDATION LOGIC (Vanilla JS) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('partnerForm');
+        const statusDiv = document.getElementById('formStatus');
+
+        const setError = (input, msgSpan, message) => {
+            input.setAttribute('aria-invalid', 'true');
+            msgSpan.textContent = message;
+            msgSpan.classList.add('visible');
+        };
+
+        const clearError = (input, msgSpan) => {
+            input.setAttribute('aria-invalid', 'false');
+            msgSpan.textContent = '';
+            msgSpan.classList.remove('visible');
+        };
+
+        const validateForm = () => {
+            let isValid = true;
+            let firstErrorInput = null;
+
+            // Name
+            const nameInput = document.getElementById('fullName');
+            const nameError = document.getElementById('nameError');
+            if (nameInput.value.trim() === '') {
+                setError(nameInput, nameError, 'Identification required.');
+                isValid = false;
+                if (!firstErrorInput) firstErrorInput = nameInput;
+            } else { clearError(nameInput, nameError); }
+
+            // Email
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                setError(emailInput, emailError, 'Invalid connection ID.');
+                isValid = false;
+                if (!firstErrorInput) firstErrorInput = emailInput;
+            } else { clearError(emailInput, emailError); }
+
+            // Type
+            const typeInput = document.getElementById('inquiryType');
+            const typeError = document.getElementById('typeError');
+            if (typeInput.value === '') {
+                setError(typeInput, typeError, 'Select protocol type.');
+                isValid = false;
+                if (!firstErrorInput) firstErrorInput = typeInput;
+            } else { clearError(typeInput, typeError); }
+
+            // Message
+            const msgInput = document.getElementById('message');
+            const msgError = document.getElementById('msgError');
+            if (msgInput.value.trim().length < 10) {
+                setError(msgInput, msgError, 'Transmission too short (min 10 chars).');
+                isValid = false;
+                if (!firstErrorInput) firstErrorInput = msgInput;
+            } else { clearError(msgInput, msgError); }
+
+            if (firstErrorInput) firstErrorInput.focus();
+            return isValid;
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            statusDiv.className = 'form-status'; statusDiv.textContent = '';
+
+            if (validateForm()) {
+                statusDiv.classList.add('loading');
+                statusDiv.textContent = 'Encrypting & Transmitting...';
+                const btn = form.querySelector('button');
+                btn.disabled = true; btn.style.opacity = '0.7';
+
+                setTimeout(() => {
+                    statusDiv.className = 'form-status success';
+                    statusDiv.textContent = 'Uplink Established. Data Received.';
+                    form.reset();
+                    setTimeout(() => {
+                        statusDiv.style.display = 'none';
+                        btn.disabled = false; btn.style.opacity = '1';
+                    }, 5000);
+                }, 2000);
+            }
+        });
+
+        // Real-time error clearing
+        form.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.getAttribute('aria-invalid') === 'true') {
+                    clearError(input, document.getElementById(input.getAttribute('aria-describedby')));
+                }
+            });
+        });
+    });
+  </script>
+</body>
+</html>
